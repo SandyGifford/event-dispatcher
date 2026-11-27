@@ -1,0 +1,27 @@
+{
+	"name": "event-dispatcher-monorepo",
+	"private": true,
+	"type": "module",
+	"workspaces": [
+		"packages/*"
+	],
+	"scripts": {
+		"build": "npm run build -w @event-dispatcher/common && npm run build -w @event-dispatcher/core && npm run build -w @event-dispatcher/family && npm run build -w @event-dispatcher/react && npm run build -w @event-dispatcher/reducer",
+		"typecheck": "npm run build && tsc --noEmit",
+		"test": "npm run build && vitest run",
+		"lint": "eslint .",
+		"lint:fix": "eslint . --fix",
+		"format": "prettier --write '**/*.{js,jsx,ts,tsx,json,md,scss}'",
+		"format:check": "prettier --check '**/*.{js,jsx,ts,tsx,json,md,scss}'"
+	},
+	"devDependencies": {
+		"@eslint/js": "^10.0.1",
+		"@types/react": "^19.2.18",
+		"eslint": "^10.10.0",
+		"eslint-plugin-react-hooks": "^7.1.1",
+		"prettier": "^3.9.6",
+		"typescript": "^6.0.3",
+		"typescript-eslint": "^8.70.0",
+		"vitest": "^5.0.0"
+	}
+}
