@@ -1,0 +1,33 @@
+{
+	"name": "@event-dispatcher/gamepad",
+	"version": "0.1.0",
+	"description": "Event dispatchers for browser gamepad input.",
+	"license": "MIT",
+	"type": "module",
+	"files": [
+		"dist"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/SandyGifford/event-dispatcher.git",
+		"directory": "packages/gamepad"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		}
+	},
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json",
+		"prepack": "npm run build"
+	},
+	"dependencies": {
+		"@event-dispatcher/core": "^0.1.0",
+		"@event-dispatcher/family": "^0.1.0",
+		"@event-dispatcher/reducer": "^0.1.0"
+	}
+}

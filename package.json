@@ -6,7 +6,7 @@
 		"packages/*"
 	],
 	"scripts": {
-		"build": "npm run build -w @event-dispatcher/common && npm run build -w @event-dispatcher/core && npm run build -w @event-dispatcher/family && npm run build -w @event-dispatcher/react && npm run build -w @event-dispatcher/reducer",
+		"build": "npm run build -w @event-dispatcher/common && npm run build -w @event-dispatcher/core && npm run build -w @event-dispatcher/family && npm run build -w @event-dispatcher/react && npm run build -w @event-dispatcher/reducer && npm run build -w @event-dispatcher/gamepad",
 		"typecheck": "npm run build && tsc --noEmit",
 		"test": "npm run build && vitest run",
 		"lint": "eslint .",

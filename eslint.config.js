@@ -2,7 +2,7 @@ import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 import reactHooks from "eslint-plugin-react-hooks";
 
-const workspaceNames = ["common", "core", "family", "react", "reducer"];
+const workspaceNames = ["common", "core", "family", "gamepad", "react", "reducer"];
 const crossPackagePatterns = workspaceNames.flatMap((name) => [
 	`../**/${name}`,
 	`../**/${name}/**`,
@@ -83,25 +83,29 @@ export default [
 
 	{
 		files: ["packages/common/**/*.{js,jsx,ts,tsx}"],
-		rules: restrictWorkspaceImports(["core", "family", "react", "reducer"]),
+		rules: restrictWorkspaceImports(["core", "family", "gamepad", "react", "reducer"]),
 	},
 	{
 		files: ["packages/core/**/*.{js,jsx,ts,tsx}"],
-		rules: restrictWorkspaceImports(["family", "react", "reducer"]),
+		rules: restrictWorkspaceImports(["family", "gamepad", "react", "reducer"]),
 	},
 	{
 		files: ["packages/family/**/*.{js,jsx,ts,tsx}"],
-		rules: restrictWorkspaceImports(["react", "reducer"]),
+		rules: restrictWorkspaceImports(["gamepad", "react", "reducer"]),
 	},
 	{
 		files: ["packages/reducer/**/*.{js,jsx,ts,tsx}"],
-		rules: restrictWorkspaceImports(["family", "react"]),
+		rules: restrictWorkspaceImports(["family", "gamepad", "react"]),
+	},
+	{
+		files: ["packages/gamepad/**/*.{js,jsx,ts,tsx}"],
+		rules: restrictWorkspaceImports(["react"]),
 	},
 	{
 		files: ["packages/react/**/*.{js,jsx,ts,tsx}"],
 		plugins: { "react-hooks": reactHooks },
 		rules: {
-			...restrictWorkspaceImports(["family", "reducer"]),
+			...restrictWorkspaceImports(["family", "gamepad", "reducer"]),
 			"react-hooks/rules-of-hooks": "error",
 			"react-hooks/exhaustive-deps": "error",
 		},

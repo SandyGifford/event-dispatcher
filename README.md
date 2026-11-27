@@ -9,6 +9,7 @@ An npm workspace for a value-based event dispatcher and its utilities.
 | `@event-dispatcher/family`  | Keyed dispatcher families                 | Common, core                   |
 | `@event-dispatcher/react`   | React subscription hook                   | Common, core                   |
 | `@event-dispatcher/reducer` | Derived dispatchers                       | Common, core                   |
+| `@event-dispatcher/gamepad` | Browser gamepad input dispatchers         | Common, core, family, reducer  |
 
 The React package has a React 19 peer dependency.
 
