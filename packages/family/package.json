@@ -4,6 +4,7 @@
 	"description": "Keyed families of event dispatchers.",
 	"license": "MIT",
 	"type": "module",
+	"sideEffects": false,
 	"files": [
 		"dist"
 	],

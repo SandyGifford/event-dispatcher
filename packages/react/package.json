@@ -4,6 +4,7 @@
 	"description": "A React subscription hook for event dispatchers.",
 	"license": "MIT",
 	"type": "module",
+	"sideEffects": false,
 	"files": [
 		"dist"
 	],

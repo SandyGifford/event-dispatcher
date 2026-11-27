@@ -4,6 +4,7 @@
 	"description": "Shared types, errors, and binding utility for event-dispatcher.",
 	"license": "MIT",
 	"type": "module",
+	"sideEffects": false,
 	"files": [
 		"dist"
 	],

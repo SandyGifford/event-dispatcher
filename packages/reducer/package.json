@@ -4,6 +4,7 @@
 	"description": "Derived event dispatchers driven by source dispatchers.",
 	"license": "MIT",
 	"type": "module",
+	"sideEffects": false,
 	"files": [
 		"dist"
 	],

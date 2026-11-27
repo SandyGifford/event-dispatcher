@@ -4,6 +4,7 @@
 	"description": "A value-based event dispatcher.",
 	"license": "MIT",
 	"type": "module",
+	"sideEffects": false,
 	"files": [
 		"dist"
 	],
