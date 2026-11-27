@@ -1,8 +1,20 @@
 {
 	"name": "@event-dispatcher/family",
 	"version": "0.1.0",
-	"private": true,
+	"description": "Keyed families of event dispatchers.",
+	"license": "MIT",
 	"type": "module",
+	"files": [
+		"dist"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/SandyGifford/event-dispatcher.git",
+		"directory": "packages/family"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts",
@@ -10,12 +22,13 @@
 		}
 	},
 	"scripts": {
-		"build": "tsc -p tsconfig.build.json"
+		"build": "tsc -p tsconfig.build.json",
+		"prepack": "npm run build"
 	},
 	"dependencies": {
-		"@event-dispatcher/common": "*"
+		"@event-dispatcher/common": "^0.1.0"
 	},
 	"devDependencies": {
-		"@event-dispatcher/core": "*"
+		"@event-dispatcher/core": "^0.1.0"
 	}
 }

@@ -1,8 +1,20 @@
 {
 	"name": "@event-dispatcher/core",
 	"version": "0.1.0",
-	"private": true,
+	"description": "A value-based event dispatcher.",
+	"license": "MIT",
 	"type": "module",
+	"files": [
+		"dist"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/SandyGifford/event-dispatcher.git",
+		"directory": "packages/core"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts",
@@ -10,9 +22,10 @@
 		}
 	},
 	"scripts": {
-		"build": "tsc -p tsconfig.build.json"
+		"build": "tsc -p tsconfig.build.json",
+		"prepack": "npm run build"
 	},
 	"dependencies": {
-		"@event-dispatcher/common": "*"
+		"@event-dispatcher/common": "^0.1.0"
 	}
 }

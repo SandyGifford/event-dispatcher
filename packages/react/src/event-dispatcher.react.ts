@@ -1,4 +1,4 @@
-import { useEffect, type DependencyList } from "react";
+import { useEffect, useState, type DependencyList } from "react";
 import { useCallbackStable } from "./useCallbackStable.hook.js";
 import type { ReadonlyEventDispatcher } from "@event-dispatcher/common";
 
@@ -13,4 +13,10 @@ export const useEventDispatcher = <T>(
 		return () => dispatcher.off("value", stable);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [dispatcher, ...dependencies]);
+};
+
+export const useEventDispatcherState = <T>(dispatcher: ReadonlyEventDispatcher<T>): T => {
+	const [value, setValue] = useState<T>(() => dispatcher.get());
+	useEventDispatcher(dispatcher, (next) => setValue(() => next));
+	return value;
 };

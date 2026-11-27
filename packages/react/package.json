@@ -1,8 +1,20 @@
 {
 	"name": "@event-dispatcher/react",
 	"version": "0.1.0",
-	"private": true,
+	"description": "A React subscription hook for event dispatchers.",
+	"license": "MIT",
 	"type": "module",
+	"files": [
+		"dist"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/SandyGifford/event-dispatcher.git",
+		"directory": "packages/react"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts",
@@ -10,10 +22,20 @@
 		}
 	},
 	"scripts": {
-		"build": "tsc -p tsconfig.build.json"
+		"build": "tsc -p tsconfig.build.json",
+		"prepack": "npm run build"
 	},
 	"dependencies": {
-		"@event-dispatcher/common": "*"
+		"@event-dispatcher/common": "^0.1.0",
+		"@types/react": "^19.0.0"
+	},
+	"devDependencies": {
+		"@event-dispatcher/core": "^0.1.0",
+		"@testing-library/react": "^16.3.0",
+		"@types/react-dom": "^19.2.7",
+		"jsdom": "^27.0.0",
+		"react": "^19.0.0",
+		"react-dom": "^19.0.0"
 	},
 	"peerDependencies": {
 		"react": "^19.0.0"
