@@ -25,10 +25,10 @@ it("reuses keyed dispatchers and evicts them after the final listener unsubscrib
 	expect(family({ id: 1 })).toBe(first);
 	expect(family({ id: 2 })).not.toBe(first);
 
-	const listener = vi.fn();
-	const unsubscribe = first.on("value", listener);
+	const received: number[] = [];
+	const unsubscribe = first.on("value", ({ value }) => received.push(value));
 	first.fire(10);
-	expect(listener).toHaveBeenCalledWith(10);
+	expect(received).toEqual([10]);
 	unsubscribe();
 
 	expect(family({ id: 1 })).not.toBe(first);
@@ -72,7 +72,8 @@ it("supports explicit removal and clearing", () => {
 
 it("delivers to every listener even if one throws, then reports all errors", () => {
 	const dispatcher = eventDispatcher(0);
-	const after = vi.fn();
+	const received: number[] = [];
+	const after = vi.fn(({ value }: { readonly value: number }) => received.push(value));
 	const boom = new Error("boom");
 	const bang = new Error("bang");
 	dispatcher.on("value", () => {
@@ -87,7 +88,24 @@ it("delivers to every listener even if one throws, then reports all errors", () 
 	expect(error).toBeInstanceOf(EventDispatcherListenerError);
 	expect((error as EventDispatcherListenerError).cause).toBe(boom);
 	expect((error as EventDispatcherListenerError).errors).toEqual([boom, bang]);
-	expect(after).toHaveBeenCalledWith(1);
+	expect(after).toHaveBeenCalledOnce();
+	expect(received).toEqual([1]);
+});
+
+it("stops propagation even when the listener that requests it throws", () => {
+	const dispatcher = eventDispatcher(0);
+	const after = vi.fn();
+	const boom = new Error("boom");
+	dispatcher.on("value", ({ stopPropagation }) => {
+		stopPropagation();
+		throw boom;
+	});
+	dispatcher.on("value", after);
+
+	const error = catchError(() => dispatcher.fire(1));
+	expect(error).toBeInstanceOf(EventDispatcherListenerError);
+	expect((error as EventDispatcherListenerError).errors).toEqual([boom]);
+	expect(after).not.toHaveBeenCalled();
 });
 
 it("rolls back a subscription whose mount listener throws", () => {

@@ -1,8 +1,19 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export type EventDispatcherType = "value" | "mount" | "unmount";
-export type EventDispatcherValueListener<VALUE> = (value: VALUE) => unknown;
-export type EventDispatcherMountListener = () => void | (() => unknown);
-export type EventDispatcherUnMountListener = () => unknown;
+export type EventDispatcherValueEvent<VALUE> = {
+	readonly stopPropagation: () => void;
+	readonly value: VALUE;
+};
+export type EventDispatcherMountEvent<MOUNTED extends boolean = boolean> = {
+	readonly mounted: MOUNTED;
+};
+export type EventDispatcherValueListener<VALUE> = (
+	event: EventDispatcherValueEvent<VALUE>
+) => unknown;
+export type EventDispatcherMountListener = (
+	event: EventDispatcherMountEvent<true>
+) => void | EventDispatcherUnMountListener;
+export type EventDispatcherUnMountListener = (event: EventDispatcherMountEvent<false>) => unknown;
 export type EventDispatcherUnsub = () => void;
 
 export type EventDispatcherListenerTypeMap<VALUE> = {

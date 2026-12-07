@@ -9,8 +9,9 @@ export const useEventDispatcher = <T>(
 ) => {
 	const stable = useCallbackStable(listener);
 	useEffect(() => {
-		dispatcher.on("value", stable);
-		return () => dispatcher.off("value", stable);
+		const onValue = ({ value }: { readonly value: T }) => stable(value);
+		dispatcher.on("value", onValue);
+		return () => dispatcher.off("value", onValue);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [dispatcher, ...dependencies]);
 };

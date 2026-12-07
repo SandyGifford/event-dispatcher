@@ -13,19 +13,42 @@ import type {
 	EventDispatcherOn,
 	EventDispatcherOptions,
 	EventDispatcherType,
+	EventDispatcherUnMountListener,
 	EventDispatcherValueListener,
 	ReadonlyEventDispatcher,
 } from "@sandy-likes-code/event-dispatcher.common";
 
-const runIsolated = (fns: readonly (() => unknown)[]): unknown[] => {
+const noop = () => void 0;
+
+const runUnmountIsolated = (fns: readonly EventDispatcherUnMountListener[]): unknown[] => {
 	const errors: unknown[] = [];
 	fns.forEach((fn) => {
 		try {
-			fn();
+			fn({ mounted: false });
 		} catch (e) {
 			errors.push(e);
 		}
 	});
+	return errors;
+};
+
+const runValueIsolated = <VALUE>(
+	value: VALUE,
+	fns: readonly EventDispatcherValueListener<VALUE>[]
+): unknown[] => {
+	let propagationStopped = false;
+	const stopPropagation = () => (propagationStopped = true);
+	const errors: unknown[] = [];
+
+	for (let i = 0; i < fns.length; i++) {
+		try {
+			const fn = fns[i];
+			fn?.({ value, stopPropagation });
+		} catch (e) {
+			errors.push(e);
+		}
+		if (propagationStopped) break;
+	}
 	return errors;
 };
 
@@ -43,12 +66,12 @@ export const eventDispatcher = <VALUE>(
 		mount: new Set(),
 		unmount: new Set(),
 	};
-	const cleanupFns = new Map<EventDispatcherMountListener, () => unknown>();
+	const cleanupFns = new Map<EventDispatcherMountListener, EventDispatcherUnMountListener>();
 
 	const teardown = (): unknown[] => {
 		const cleanups = [...cleanupFns.values()];
 		cleanupFns.clear();
-		return runIsolated([...listeners.unmount, ...cleanups]);
+		return runUnmountIsolated([...listeners.unmount, ...cleanups]);
 	};
 
 	// Never throws; returns the errors so `off` can report them and `on` can fold them into a rollback.
@@ -67,7 +90,7 @@ export const eventDispatcher = <VALUE>(
 				const mountListener = listener as EventDispatcherMountListener;
 				const cleanup = cleanupFns.get(mountListener);
 				cleanupFns.delete(mountListener);
-				return cleanup ? runIsolated([cleanup]) : [];
+				return cleanup ? runUnmountIsolated([cleanup]) : [];
 			}
 			default:
 				return [];
@@ -94,7 +117,7 @@ export const eventDispatcher = <VALUE>(
 				if (valueSizeBefore !== valueSizeAfter && valueSizeAfter === 1) {
 					for (const mountListener of [...listeners.mount]) {
 						try {
-							const cleanup = mountListener();
+							const cleanup = mountListener({ mounted: true });
 							if (cleanup) cleanupFns.set(mountListener, cleanup);
 						} catch (e) {
 							throw new EventDispatcherMountError("A mount listener threw", [e, ...rollback()]);
@@ -103,7 +126,10 @@ export const eventDispatcher = <VALUE>(
 				}
 				if (reportStateImmediately) {
 					try {
-						(listener as EventDispatcherValueListener<VALUE>)(state!);
+						(listener as EventDispatcherValueListener<VALUE>)({
+							value: state!,
+							stopPropagation: noop,
+						});
 					} catch (e) {
 						throw new EventDispatcherListenerError("A value listener threw", [e, ...rollback()]);
 					}
@@ -113,7 +139,7 @@ export const eventDispatcher = <VALUE>(
 				const mountListener = listener as EventDispatcherMountListener;
 				if (!alreadyAdded && valueSizeAfter !== 0) {
 					try {
-						const cleanup = mountListener();
+						const cleanup = mountListener({ mounted: true });
 						if (cleanup) cleanupFns.set(mountListener, cleanup);
 					} catch (e) {
 						throw new EventDispatcherMountError("A mount listener threw", [e, ...rollback()]);
@@ -129,7 +155,7 @@ export const eventDispatcher = <VALUE>(
 	const fire: EventDispatcherFire<VALUE> = (value) => {
 		state = value;
 		// A throwing listener must not starve the others; all errors are reported together afterwards.
-		const errors = runIsolated([...listeners.value].map((l) => () => l(value)));
+		const errors = runValueIsolated(value, [...listeners.value.values()]);
 		if (errors.length) throw new EventDispatcherListenerError("Value listeners threw", errors);
 	};
 

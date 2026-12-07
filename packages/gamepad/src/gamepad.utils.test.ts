@@ -49,9 +49,9 @@ it("cascades gamepad values and stops polling after the last unsubscribe", async
 	const secondPlayerValues: (GamepadState | undefined)[] = [];
 	const directionValues: GamepadStick[] = [];
 	const unsubscribers = [
-		playerGamepad.on("value", (value) => playerValues.push(value)),
-		secondPlayerGamepad.on("value", (value) => secondPlayerValues.push(value)),
-		direction.on("value", (value) => directionValues.push(value)),
+		playerGamepad.on("value", ({ value }) => playerValues.push(value)),
+		secondPlayerGamepad.on("value", ({ value }) => secondPlayerValues.push(value)),
+		direction.on("value", ({ value }) => directionValues.push(value)),
 	];
 
 	const pollNextFrame = () => {
