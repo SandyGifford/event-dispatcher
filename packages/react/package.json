@@ -1,6 +1,6 @@
 {
 	"name": "@sandy-likes-code/event-dispatcher.react",
-	"version": "0.2.0",
+	"version": "0.2.1",
 	"description": "A React subscription hook for event dispatchers.",
 	"license": "MIT",
 	"type": "module",
