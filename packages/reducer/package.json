@@ -1,6 +1,6 @@
 {
 	"name": "@sandy-likes-code/event-dispatcher.reducer",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"description": "Derived event dispatchers driven by source dispatchers.",
 	"license": "MIT",
 	"type": "module",
@@ -27,7 +27,7 @@
 		"prepack": "npm run build"
 	},
 	"dependencies": {
-		"@sandy-likes-code/event-dispatcher.common": "^0.1.0",
-		"@sandy-likes-code/event-dispatcher": "^0.1.0"
+		"@sandy-likes-code/event-dispatcher.common": "^0.2.0",
+		"@sandy-likes-code/event-dispatcher": "^0.2.0"
 	}
 }

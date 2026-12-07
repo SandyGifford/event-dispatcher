@@ -1,6 +1,6 @@
 {
 	"name": "@sandy-likes-code/event-dispatcher.gamepad",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"description": "Event dispatchers for browser gamepad input.",
 	"license": "MIT",
 	"type": "module",
@@ -26,8 +26,8 @@
 		"prepack": "npm run build"
 	},
 	"dependencies": {
-		"@sandy-likes-code/event-dispatcher": "^0.1.0",
-		"@sandy-likes-code/event-dispatcher.family": "^0.1.0",
-		"@sandy-likes-code/event-dispatcher.reducer": "^0.1.0"
+		"@sandy-likes-code/event-dispatcher": "^0.2.0",
+		"@sandy-likes-code/event-dispatcher.family": "^0.2.0",
+		"@sandy-likes-code/event-dispatcher.reducer": "^0.2.0"
 	}
 }

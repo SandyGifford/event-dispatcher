@@ -1,6 +1,6 @@
 {
 	"name": "@sandy-likes-code/event-dispatcher",
-	"version": "0.1.1",
+	"version": "0.2.0",
 	"description": "A value-based event dispatcher.",
 	"license": "MIT",
 	"type": "module",
@@ -27,6 +27,6 @@
 		"prepack": "npm run build"
 	},
 	"dependencies": {
-		"@sandy-likes-code/event-dispatcher.common": "^0.1.0"
+		"@sandy-likes-code/event-dispatcher.common": "^0.2.0"
 	}
 }
