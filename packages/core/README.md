@@ -1,6 +1,8 @@
 # @sandy-likes-code/event-dispatcher
 
 Creates value-based event dispatchers.
+It also exports the shared types, errors, and `bindDispatcher` from
+`@sandy-likes-code/event-dispatcher.common`.
 
 ```ts
 import { eventDispatcher } from "@sandy-likes-code/event-dispatcher";

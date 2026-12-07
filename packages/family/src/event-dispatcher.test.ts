@@ -3,9 +3,9 @@ import {
 	EventDispatcherListenerError,
 	EventDispatcherMountError,
 	EventDispatcherUnmountError,
+	eventDispatcher,
 	type EventDispatcher,
-} from "@sandy-likes-code/event-dispatcher.common";
-import { eventDispatcher } from "@sandy-likes-code/event-dispatcher";
+} from "@sandy-likes-code/event-dispatcher";
 import { eventDispatcherFamily } from "./event-dispatcher-family.js";
 
 const catchError = (fn: () => unknown): unknown => {
