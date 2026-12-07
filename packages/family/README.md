@@ -1,10 +1,10 @@
-# @event-dispatcher/family
+# @sandy-likes-code/event-dispatcher.family
 
 Creates keyed families of event dispatchers with `eventDispatcherFamily`.
 
 ```ts
-import { eventDispatcher } from "@event-dispatcher/core";
-import { eventDispatcherFamily } from "@event-dispatcher/family";
+import { eventDispatcher } from "@sandy-likes-code/event-dispatcher";
+import { eventDispatcherFamily } from "@sandy-likes-code/event-dispatcher.family";
 
 const counters = eventDispatcherFamily((_id: string) => eventDispatcher(0));
 const alice = counters("alice");

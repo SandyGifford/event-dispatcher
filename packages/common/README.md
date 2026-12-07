@@ -1,4 +1,4 @@
-# @event-dispatcher/common
+# @sandy-likes-code/event-dispatcher.common
 
 Shared types, errors, and `bindDispatcher` for the event-dispatcher packages.
 

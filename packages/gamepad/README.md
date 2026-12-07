@@ -1,9 +1,9 @@
-# @event-dispatcher/gamepad
+# @sandy-likes-code/event-dispatcher.gamepad
 
 Browser gamepad input as event dispatchers. Subscribe to merged direction input:
 
 ```ts
-import { allGamepadDirection } from "@event-dispatcher/gamepad";
+import { allGamepadDirection } from "@sandy-likes-code/event-dispatcher.gamepad";
 
 const unsubscribe = allGamepadDirection.onValue(({ x, y }) => {
 	console.log(x, y);

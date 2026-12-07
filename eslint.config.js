@@ -7,13 +7,15 @@ const crossPackagePatterns = workspaceNames.flatMap((name) => [
 	`../**/${name}`,
 	`../**/${name}/**`,
 ]);
+const packageName = (name) =>
+	`@sandy-likes-code/event-dispatcher${name === "core" ? "" : `.${name}`}`;
 
 const restrictWorkspaceImports = (disallowed) => ({
 	"no-restricted-imports": [
 		"error",
 		{
 			paths: disallowed.map((name) => ({
-				name: `@event-dispatcher/${name}`,
+				name: packageName(name),
 				message: "This workspace cannot depend on that package.",
 			})),
 			patterns: [
@@ -22,7 +24,7 @@ const restrictWorkspaceImports = (disallowed) => ({
 					message: "Use package imports instead of relative imports across workspaces.",
 				},
 				{
-					group: disallowed.map((name) => `@event-dispatcher/${name}/*`),
+					group: disallowed.map((name) => `${packageName(name)}/*`),
 					message: "This workspace cannot depend on that package.",
 				},
 			],

@@ -1,5 +1,5 @@
 {
-	"name": "@event-dispatcher/common",
+	"name": "@sandy-likes-code/event-dispatcher.common",
 	"version": "0.1.0",
 	"description": "Shared types, errors, and binding utility for event-dispatcher.",
 	"license": "MIT",

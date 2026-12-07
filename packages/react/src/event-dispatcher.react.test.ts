@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, renderHook } from "@testing-library/react";
-import { eventDispatcher } from "@event-dispatcher/core";
+import { eventDispatcher } from "@sandy-likes-code/event-dispatcher";
 import { afterEach, expect, it, vi } from "vitest";
 import { useEventDispatcherState } from "./event-dispatcher.react.js";
 

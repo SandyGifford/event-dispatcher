@@ -1,6 +1,6 @@
-import { eventDispatcher } from "@event-dispatcher/core";
-import { eventDispatcherFamily } from "@event-dispatcher/family";
-import { reducerEventDispatcher } from "@event-dispatcher/reducer";
+import { eventDispatcher } from "@sandy-likes-code/event-dispatcher";
+import { eventDispatcherFamily } from "@sandy-likes-code/event-dispatcher.family";
+import { reducerEventDispatcher } from "@sandy-likes-code/event-dispatcher.reducer";
 
 export type GamepadState = Omit<Gamepad, "vibrationActuator">;
 export type GamepadControls = Pick<Gamepad, "axes" | "buttons">;

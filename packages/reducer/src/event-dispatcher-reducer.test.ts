@@ -1,5 +1,5 @@
 import { expect, it, vi } from "vitest";
-import { eventDispatcher } from "@event-dispatcher/core";
+import { eventDispatcher } from "@sandy-likes-code/event-dispatcher";
 import { reducerEventDispatcher } from "./event-dispatcher-reducer.js";
 
 it("synchronizes from sources while subscribed and stops after unmounting", () => {

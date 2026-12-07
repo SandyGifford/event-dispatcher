@@ -2,14 +2,14 @@
 
 An npm workspace for a value-based event dispatcher and its utilities.
 
-| Package                     | Purpose                                   | Workspace dependencies allowed |
-| --------------------------- | ----------------------------------------- | ------------------------------ |
-| `@event-dispatcher/common`  | Shared types, errors, and binding utility | None                           |
-| `@event-dispatcher/core`    | Stateful event dispatcher                 | Common                         |
-| `@event-dispatcher/family`  | Keyed dispatcher families                 | Common, core                   |
-| `@event-dispatcher/react`   | React subscription hook                   | Common, core                   |
-| `@event-dispatcher/reducer` | Derived dispatchers                       | Common, core                   |
-| `@event-dispatcher/gamepad` | Browser gamepad input dispatchers         | Common, core, family, reducer  |
+| Package                                      | Purpose                                   | Workspace dependencies allowed |
+| -------------------------------------------- | ----------------------------------------- | ------------------------------ |
+| `@sandy-likes-code/event-dispatcher.common`  | Shared types, errors, and binding utility | None                           |
+| `@sandy-likes-code/event-dispatcher`         | Stateful event dispatcher                 | Common                         |
+| `@sandy-likes-code/event-dispatcher.family`  | Keyed dispatcher families                 | Common, core                   |
+| `@sandy-likes-code/event-dispatcher.react`   | React subscription hook                   | Common, core                   |
+| `@sandy-likes-code/event-dispatcher.reducer` | Derived dispatchers                       | Common, core                   |
+| `@sandy-likes-code/event-dispatcher.gamepad` | Browser gamepad input dispatchers         | Common, core, family, reducer  |
 
 The React package has a React 19 peer dependency.
 

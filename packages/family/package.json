@@ -1,5 +1,5 @@
 {
-	"name": "@event-dispatcher/family",
+	"name": "@sandy-likes-code/event-dispatcher.family",
 	"version": "0.1.0",
 	"description": "Keyed families of event dispatchers.",
 	"license": "MIT",
@@ -27,9 +27,9 @@
 		"prepack": "npm run build"
 	},
 	"dependencies": {
-		"@event-dispatcher/common": "^0.1.0"
+		"@sandy-likes-code/event-dispatcher.common": "^0.1.0"
 	},
 	"devDependencies": {
-		"@event-dispatcher/core": "^0.1.0"
+		"@sandy-likes-code/event-dispatcher": "^0.1.0"
 	}
 }

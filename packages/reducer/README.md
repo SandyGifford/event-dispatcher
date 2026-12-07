@@ -1,12 +1,12 @@
-# @event-dispatcher/reducer
+# @sandy-likes-code/event-dispatcher.reducer
 
 Creates derived dispatchers with `reducerEventDispatcher`.
 
 ## Combining sources
 
 ```ts
-import { eventDispatcher } from "@event-dispatcher/core";
-import { reducerEventDispatcher } from "@event-dispatcher/reducer";
+import { eventDispatcher } from "@sandy-likes-code/event-dispatcher";
+import { reducerEventDispatcher } from "@sandy-likes-code/event-dispatcher.reducer";
 
 const left = eventDispatcher(2);
 const right = eventDispatcher(3);
@@ -23,8 +23,8 @@ listeners. It stops listening to the sources when its last value listener unsubs
 ## Selecting a property
 
 ```ts
-import { eventDispatcher } from "@event-dispatcher/core";
-import { reducerEventDispatcher } from "@event-dispatcher/reducer";
+import { eventDispatcher } from "@sandy-likes-code/event-dispatcher";
+import { reducerEventDispatcher } from "@sandy-likes-code/event-dispatcher.reducer";
 
 const user = eventDispatcher({ name: "Ada", score: 1 });
 const name = reducerEventDispatcher<string>()("", [user], ([value]) => value.name);

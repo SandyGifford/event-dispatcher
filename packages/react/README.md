@@ -1,4 +1,4 @@
-# @event-dispatcher/react
+# @sandy-likes-code/event-dispatcher.react
 
 Provides hooks for event dispatchers. React 19 is a peer dependency.
 
@@ -6,8 +6,8 @@ Provides hooks for event dispatchers. React 19 is a peer dependency.
 when the dispatcher fires:
 
 ```tsx
-import { eventDispatcher } from "@event-dispatcher/core";
-import { useEventDispatcherState } from "@event-dispatcher/react";
+import { eventDispatcher } from "@sandy-likes-code/event-dispatcher";
+import { useEventDispatcherState } from "@sandy-likes-code/event-dispatcher.react";
 
 const counter = eventDispatcher(0);
 

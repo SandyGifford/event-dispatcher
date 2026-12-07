@@ -2,7 +2,7 @@ import {
 	EventDispatcherListenerError,
 	EventDispatcherMountError,
 	EventDispatcherUnmountError,
-} from "@event-dispatcher/common";
+} from "@sandy-likes-code/event-dispatcher.common";
 import type {
 	EventDispatcher,
 	EventDispatcherFire,
@@ -15,7 +15,7 @@ import type {
 	EventDispatcherType,
 	EventDispatcherValueListener,
 	ReadonlyEventDispatcher,
-} from "@event-dispatcher/common";
+} from "@sandy-likes-code/event-dispatcher.common";
 
 const runIsolated = (fns: readonly (() => unknown)[]): unknown[] => {
 	const errors: unknown[] = [];

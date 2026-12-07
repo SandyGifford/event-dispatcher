@@ -1,10 +1,10 @@
-import { eventDispatcher } from "@event-dispatcher/core";
+import { eventDispatcher } from "@sandy-likes-code/event-dispatcher";
 import {
 	bindDispatcher,
 	type EventDispatcher,
 	type EventDispatcherArrayValues,
 	type ReadonlyEventDispatcher,
-} from "@event-dispatcher/common";
+} from "@sandy-likes-code/event-dispatcher.common";
 
 export const reducerEventDispatcher =
 	<TARGET>() =>

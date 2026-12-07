@@ -1,5 +1,5 @@
 {
-	"name": "@event-dispatcher/react",
+	"name": "@sandy-likes-code/event-dispatcher.react",
 	"version": "0.1.0",
 	"description": "A React subscription hook for event dispatchers.",
 	"license": "MIT",
@@ -27,11 +27,11 @@
 		"prepack": "npm run build"
 	},
 	"dependencies": {
-		"@event-dispatcher/common": "^0.1.0",
+		"@sandy-likes-code/event-dispatcher.common": "^0.1.0",
 		"@types/react": "^19.0.0"
 	},
 	"devDependencies": {
-		"@event-dispatcher/core": "^0.1.0",
+		"@sandy-likes-code/event-dispatcher": "^0.1.0",
 		"@testing-library/react": "^16.3.0",
 		"@types/react-dom": "^19.2.7",
 		"jsdom": "^27.0.0",

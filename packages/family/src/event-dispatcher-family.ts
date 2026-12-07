@@ -6,7 +6,7 @@ import type {
 	EventDispatcherFamilyWithKeyOptions,
 	ReadonlyEventDispatcherFamily,
 	ToReadonlyEventDispatcher,
-} from "@event-dispatcher/common";
+} from "@sandy-likes-code/event-dispatcher.common";
 
 export function eventDispatcherFamily<PARAM, DISPATCHER extends EventDispatcher<any>>(
 	fn: (param: PARAM) => DISPATCHER,

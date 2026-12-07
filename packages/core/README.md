@@ -1,9 +1,9 @@
-# @event-dispatcher/core
+# @sandy-likes-code/event-dispatcher
 
 Creates value-based event dispatchers.
 
 ```ts
-import { eventDispatcher } from "@event-dispatcher/core";
+import { eventDispatcher } from "@sandy-likes-code/event-dispatcher";
 
 const dispatcher = eventDispatcher(0);
 const unsubscribe = dispatcher.onValue((value) => console.log(value));
